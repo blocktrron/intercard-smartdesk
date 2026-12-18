@@ -9,6 +9,8 @@ serial bus.
 
 OmniKey calls this the "Party-Line" protocol.
 
+The observations were done with Firmware "DSK 1.4"
+
 ## Protocol
 
 | Field | Length | Value / Description |
@@ -72,18 +74,36 @@ The buzzer is driven by the PIC's CCP module.
 The marquee shown on boot (`smart.DESK`, `smart.ASSIGN`, …) is selected
 from a byte in the PIC's data EEPROM at `0x10`.
 
-| EEPROM `[0x10]` | Boot banner |
-|-----------------|-------------|
-| `0x0B` | identity line (`PIC 16F886 smart.DESK V1.4`) |
-| `0x0C` | (blank) |
-| `0x0D` | `smart.EDIT` |
-| `0x0E` | `smart.ASSIGN` |
-| `0x0F` | `smart.ASTA` |
-| `0x10` | `smart.BOOK` |
-| `...`  | `smart.DESK` |
-
 This can be set by cycling thru using the physical button on the underside
 of the device at bootup. It can be clicked thru a hole in the casing.
+
+Important: The cycle needs to be done in operating mode. You need to hold (!)
+down the button on the underside, not click it. You can release it once the
+the banner changed and hold it again after a debounce of ~1sec.
+
+Pressing it for a short time displays "FIRMWARE" in red and reboots the device.
+
+It cycles in this manner:
+
+| Text | Display color |
+|------|---------------|
+|  | off |
+| `smart.EDIT` | green |
+| `smart.ASSIGN` | green |
+| `smart.ASTA` | green |
+| `smart.BOOK` | green |
+| `smart.DESK` | red |
+| `Karte...` | green |
+
+
+#### Other button behavior
+
+Pressing the button shortly displays "FIRMWARE" in red and reboots the device.
+
+It will show the Firmware version with yellow backlight and then go to regular operation.
+
+Pressing it for a short time, releasing and holding down the button also displays "FIRMWARE" in red, 
+but displays Firmware build-date (?) with blue backlight on reboot. It will then proceed to regular operation.
 
 #### SPI Handler
 
